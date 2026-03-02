@@ -32,6 +32,10 @@
 #include <avahi-common/gccmacro.h>
 #include "sigint.h"
 
+#ifndef SA_RESTART
+#define SA_RESTART 0
+#endif
+
 static AvahiSimplePoll *simple_poll = NULL;
 static struct sigaction old_sigint_sa, old_sigterm_sa;
 static int pipe_fds[2] = { -1, -1 };

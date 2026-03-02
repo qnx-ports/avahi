@@ -77,7 +77,11 @@ typedef _int64						u_int64_t;
 
 #endif
 
-#if defined(__sun)
+#if defined(__QNX__)
+#	include <stdint.h>
+#endif
+
+#if defined(__sun) || defined(__QNX__)
 
 #	define u_int8_t	uint8_t
 #	define u_int16_t	uint16_t

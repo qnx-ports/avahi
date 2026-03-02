@@ -20,6 +20,10 @@ AM_CFLAGS=-I$(top_srcdir)
 # This cool debug trap works on i386/gcc only
 AM_CFLAGS+='-DDEBUG_TRAP=__asm__("int $$3")'
 
+# Qnx malloc definitions exist in malloc.h avahi-common/malloc.h is overriding malloc.h
+# we NEED this here to remove the -I. which is causing the bug
+AUTOMAKE_OPTIONS = nostdinc
+
 avahi_commonincludedir=$(includedir)/avahi-common
 
 avahi_commoninclude_HEADERS = \
